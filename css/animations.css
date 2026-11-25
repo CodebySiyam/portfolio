@@ -1,0 +1,181 @@
+/* =====================================================================
+   ANIMATIONS — shared by index.html and research.html
+   ---------------------------------------------------------------------
+   All motion lives in this one file so it is easy to tune or switch off.
+
+   HOW SCROLL ANIMATIONS WORK
+     1. An element gets class="reveal" (or "reveal reveal-left") in HTML.
+     2. js/common.js watches it with an IntersectionObserver.
+     3. When it scrolls into view, JS adds "is-visible" → CSS below
+        fades it in and moves it up (or in from the left).
+     4. Optional delay: style="--d:120ms" on the element.
+        Containers with data-stagger get automatic delays for children.
+
+   Everything is disabled for visitors who chose "reduce motion" in
+   their operating system (see the last block of this file).
+   ===================================================================== */
+
+
+/* ---------- 1. Scroll reveal (fade + slight upward movement) ----------
+   Only active when JavaScript runs (html.js), so content is never
+   hidden for visitors without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .8s cubic-bezier(.2, .7, .2, 1),
+    transform .8s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+/* timeline items slide in from the left instead */
+.js .reveal.reveal-left { transform: translateX(-18px); }
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------- 2. Hero entrance (runs once on page load) ---------- */
+.js .hero-in {
+  opacity: 0;
+  animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 3. Technology icons ----------
+   A few icons (every third one, chosen in js/main.js) float very gently.
+   Each has its own delay so they never move in sync. */
+.tech-item.is-floating .tech-icon {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+
+/* ---------- 4. Underline that grows under highlighted words ---------- */
+/* layer 1 = text colour gradient (always full), layer 2 = the underline that grows */
+.js .grow-line {
+  background-size: 100% 100%, 0% 2px;
+  animation: growline 1s cubic-bezier(.2, .7, .2, 1) .9s forwards;
+}
+@keyframes growline { to { background-size: 100% 100%, 100% 2px; } }
+
+
+/* ---------- 5. Detail windows (modals) ----------
+   js/interactions.js opens a native <dialog>. The panel slides up
+   and the dark backdrop fades in. */
+.modal[open] .modal-panel { animation: modal-in .45s cubic-bezier(.2, .7, .2, 1); }
+.modal[open]::backdrop { animation: fade-in .3s ease; }
+.modal.is-closing .modal-panel { animation: modal-out .25s ease forwards; }
+.modal.is-closing::backdrop { animation: fade-out .25s ease forwards; }
+
+@keyframes modal-in  { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes modal-out { to   { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes fade-in   { from { opacity: 0; } }
+@keyframes fade-out  { to   { opacity: 0; } }
+
+
+/* ---------- 6. Small pulsing status dot ---------- */
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  animation: ping 2.4s ease-out infinite;
+}
+@keyframes ping {
+  from { transform: scale(.6); opacity: .9; }
+  to   { transform: scale(2); opacity: 0; }
+}
+
+
+/* ---------- 8. Project illustrations (js/project-art.js) ----------
+   Everything here is paused until the illustration is on screen
+   (.is-playing is added by js/project-art.js). Loops are slow (3–12 s)
+   so they feel alive without being busy. */
+.project-art * { animation-play-state: paused; }
+.project-art.is-playing * { animation-play-state: running; }
+
+/* MethaneHunter: rings spread out from the plume, the wisp drifts upward */
+.project-art .art-ring { transform-box: fill-box; transform-origin: center; animation: art-ring 3.6s ease-out infinite; animation-delay: calc(var(--i) * 1.2s); }
+@keyframes art-ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.project-art .art-wisp { animation: art-flow 2.4s linear infinite; }
+@keyframes art-flow { to { stroke-dashoffset: 20; } }
+
+/* Plastic waste: conveyor moves; detection boxes draw themselves */
+.project-art .art-conveyor { animation: art-conveyor 12s linear infinite; }
+@keyframes art-conveyor { to { transform: translateX(-320px); } }
+.project-art .art-box { animation: art-draw 3s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .5s); }
+@keyframes art-draw { 0% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+
+/* ChashiBondhu: sprout grows, leaves open, chat bubbles appear in turn */
+.project-art .art-stem,
+.project-art .art-spark { animation: art-grow 7s ease-in-out infinite; }
+@keyframes art-grow { 0% { stroke-dashoffset: 1; } 30%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.project-art .art-leaf { animation: art-leaf 7s ease-in-out infinite; }
+.project-art .art-leaf.l2 { animation-delay: .4s; }
+@keyframes art-leaf { 0%, 25% { transform: scale(0); } 40%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+.project-art .art-bubble { opacity: 0; animation: art-bubble 7s ease-in-out infinite; }
+.project-art .art-bubble.b2 { animation-delay: 1.4s; }
+.project-art .art-bubble.b3 { animation-delay: 2.8s; }
+@keyframes art-bubble { 0% { opacity: 0; transform: translateY(6px); } 10%, 70% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; } }
+.project-art .art-typing { animation: art-typing 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+@keyframes art-typing { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Biodiversity: species blink, the road is drawn, patches drift apart */
+.project-art .art-species { animation: art-blink 3s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+@keyframes art-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.project-art .art-road { animation: art-grow 8s ease-in-out infinite; }
+.project-art .art-patch.left  { animation: art-left 8s ease-in-out infinite; }
+.project-art .art-patch.right { animation: art-right 8s ease-in-out infinite; }
+@keyframes art-left  { 0%, 25% { transform: none; } 55%, 90% { transform: translateX(-10px); } 100% { transform: none; } }
+@keyframes art-right { 0%, 25% { transform: none; } 55%, 90% { transform: translateX(10px); } 100% { transform: none; } }
+
+/* Carbon footprint: bars grow from the centre line, hold, then reset */
+.project-art .art-bar { transform-box: view-box; transform-origin: 176px 0; animation: art-bar 6s cubic-bezier(.2, .7, .2, 1) infinite; animation-delay: calc(var(--i) * .15s); }
+@keyframes art-bar { 0% { transform: scaleX(0); } 30%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+/* Flood–cyclone: a wave of cells lights up west → east; the cyclone turns */
+.project-art .art-cell { animation: art-cell 5s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+@keyframes art-cell { 0%, 100% { opacity: calc(var(--v) * .5); } 50% { opacity: var(--v); } }
+.project-art .art-cyclone { animation: art-spin 12s linear infinite; }
+@keyframes art-spin { to { transform: rotate(-360deg); } }
+.project-art .art-wave { animation: art-flow 3s linear infinite; }
+
+
+/* ---------- 9. Project cards: filter transition ----------
+   When a filter hides a card it fades/shrinks out first (js/main.js
+   waits for this); cards that come back fade up into place. */
+.project-card.is-leaving { opacity: 0 !important; transform: scale(.96) !important; transition: opacity .22s ease, transform .22s ease !important; }
+.project-card.is-entering { animation: card-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+
+/* ---------- 7. Reduced motion ----------
+   If the visitor's device asks for less motion, show everything
+   immediately and stop all looping animations. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js .reveal,
+  .js .hero-in { opacity: 1; transform: none; }
+  .js .grow-line { background-size: 100% 100%, 100% 2px; }
+}

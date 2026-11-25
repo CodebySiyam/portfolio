@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  RESEARCH PROFILE — research.html  (light theme)
+  ---------------------------------------------------------------------
+  Sections, in order:
+    1. Navigation            6. Research projects
+    2. Research hero         7. Academic timeline
+    3. Research interests    8. Research resources
+    4. Publications          9. Research collaboration (contact)
+    5. Current thesis       10. Footer
+
+  WHERE TO EDIT CONTENT
+    Links (Scholar, ORCID, ResearchGate, CV…) → data/site.js
+    Research interest cards                   → data/interests.js
+    Publications                              → data/publications.js
+    Research projects                         → data/projects.js (showOnResearch: true)
+    Images                                    → images/ folder (see images/README.txt)
+    Colours and fonts                         → top of css/research.css
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Page title and search description -->
+  <title>Research — Md. Siyam Hossain · AI for Earth &amp; Environmental Science</title>
+  <meta name="description" content="Research profile of Md. Siyam Hossain: GeoAI, remote sensing, explainable machine learning and AI for climate risk and biodiversity. Publications, thesis on compound flood–cyclone vulnerability in coastal Bangladesh, and research projects." />
+  <meta name="author" content="Md. Siyam Hossain" />
+  <meta name="theme-color" content="#FAFAF7" />
+  <link rel="canonical" href="https://codebysiyam.github.io/portfolio/research.html" />
+
+  <!-- Social share preview -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Md. Siyam Hossain — AI for Earth & Environmental Science" />
+  <meta property="og:description" content="GeoAI, remote sensing and explainable ML for environmental challenges." />
+  <meta property="og:url" content="https://codebysiyam.github.io/portfolio/research.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts: Newsreader (academic serif), Inter (interface), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles: base (shared) → this page → animations (shared) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/research.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://codebysiyam.github.io/portfolio/research.html",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Md. Siyam Hossain",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Daffodil International University" },
+      "knowsAbout": ["GeoAI", "Remote Sensing", "Explainable AI", "Climate Risk Assessment", "Biodiversity", "Computer Vision"],
+      "sameAs": ["https://github.com/CodebySiyam", "https://www.linkedin.com/in/md-siyam-hossain-14b9ba284"]
+    }
+  }
+  </script>
+</head>
+
+<body class="page-research">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       1. NAVIGATION
+       Sticky bar; full-screen menu on phones (js/common.js → initNav).
+       The green bar under the links follows the section in view.
+       ===================================================================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Research">
+      <!-- Brand -->
+      <a class="brand" href="#home">
+        <span class="brand-name">Md. Siyam Hossain</span>
+        <span class="brand-sub">Research</span>
+      </a>
+
+      <!-- Hamburger (phones and tablets) -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <!-- Links -->
+      <ul class="nav-menu" id="primary-menu" role="list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#interests">Research Interests</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <!-- Back to the main (dark) portfolio -->
+        <li class="nav-back-item"><a class="nav-back" href="index.html"><span aria-hidden="true">←</span> Main Portfolio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================================
+         2. RESEARCH HERO
+         Title + introduction + academic profile links on the left,
+         a research image on the right.
+         ===================================================================== -->
+    <section class="r-hero" id="home" aria-labelledby="r-hero-title">
+      <!-- faint contour lines (CSS background) -->
+      <div class="r-hero-bg" aria-hidden="true"></div>
+
+      <div class="container r-hero-grid">
+        <div class="r-hero-copy">
+          <p class="kicker hero-in">Research Profile · Daffodil International University</p>
+
+          <!-- Main heading -->
+          <h1 class="r-hero-title hero-in" id="r-hero-title" style="--d:100ms">
+            AI for Earth &amp; <em>Environmental Science</em>
+          </h1>
+
+          <!-- Introduction -->
+          <p class="r-hero-intro hero-in" style="--d:220ms">
+            My research focuses on applying Artificial Intelligence, Machine Learning, and Geospatial
+            Technologies to understand environmental challenges and develop evidence-based solutions
+            for a sustainable future.
+          </p>
+
+          <!-- Academic profile links (URLs from data/site.js; empty ones show "(soon)") -->
+          <ul class="profile-links hero-in" role="list" aria-label="Academic profiles" style="--d:340ms">
+            <li><a data-link="scholar"><span data-icon="scholar"></span>Google Scholar</a></li>
+            <li><a data-link="orcid"><span data-icon="orcid"></span>ORCID</a></li>
+            <li><a data-link="researchgate"><span data-icon="researchgate"></span>ResearchGate</a></li>
+            <li><a data-link="github"><span data-icon="github"></span>GitHub</a></li>
+            <li><a class="cv-link" data-link="cv"><span data-icon="download"></span>Download CV</a></li>
+          </ul>
+        </div>
+
+        <!-- RESEARCH IMAGE: ADD A RESEARCH PHOTO OR MAP HERE
+             Save as images/research/hero.jpg (4:3). It appears automatically. -->
+        <figure class="r-hero-figure hero-in" style="--d:200ms">
+          <div class="research-image-placeholder ph-corners"
+               data-img="images/research/hero"
+               data-alt="Research visual: geospatial map or fieldwork photo">
+            <span class="ph-icon" data-icon="map"></span>
+            <span class="ph-label">Research image</span>
+            <span class="ph-hint">images/research/hero.jpg · 4:3</span>
+          </div>
+          <figcaption>A geospatial visualization or photo from my research.</figcaption>
+        </figure>
+      </div>
+
+      <!-- At-a-glance strip -->
+      <div class="container">
+        <dl class="glance hero-in" style="--d:440ms">
+          <div><dt>Affiliation</dt><dd>B.Sc. Software Engineering (Data Science), Daffodil International University</dd></div>
+          <div><dt>Research areas</dt><dd>GeoAI · Remote sensing · Explainable ML · Climate risk · Biodiversity</dd></div>
+          <div><dt>Current work</dt><dd><a href="#thesis">Thesis on compound flood–cyclone vulnerability in coastal Bangladesh</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         3. RESEARCH INTERESTS
+         Six cards generated from data/interests.js by js/research.js.
+         Click a card → window with questions, methods and related work.
+         Images: images/research/interest-1.jpg … interest-6.jpg (16:10)
+         ===================================================================== -->
+    <section class="r-section" id="interests" aria-labelledby="interests-title">
+      <div class="container">
+        <header class="r-head reveal">
+          <p class="r-num">§ 1 · Research Interests</p>
+          <h2 id="interests-title">Six connected themes</h2>
+          <p class="r-lede">Each asks how AI can help us observe, understand and respond to environmental change. Select a card to read more.</p>
+        </header>
+
+        <div class="interest-grid" id="interest-grid" data-stagger></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         4. PUBLICATIONS
+         Generated from data/publications.js. Filter buttons above the list;
+         clicking a publication opens its full record (abstract, DOI, …).
+         ===================================================================== -->
+    <section class="r-section r-section-tint" id="publications" aria-labelledby="pubs-title">
+      <div class="container">
+        <header class="r-head reveal">
+          <p class="r-num">§ 2 · Publications</p>
+          <h2 id="pubs-title">Papers &amp; manuscripts</h2>
+          <p class="r-lede">Details marked <em class="tba">to be added</em> will be filled in once confirmed.</p>
+        </header>
+
+        <!-- Filter buttons (created by js/research.js) -->
+        <div class="filter-bar reveal" id="pub-filters" role="group" aria-label="Filter publications"></div>
+
+        <!-- Publication cards -->
+        <ol class="pub-list" id="pub-list" role="list" aria-live="polite"></ol>
+
+        <noscript><p>Enable JavaScript to see the publication list.</p></noscript>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         5. CURRENT THESIS
+         Key facts, a contents list, the written overview and six figure slots.
+         No results are shown until they are validated.
+         ===================================================================== -->
+    <section class="r-section thesis" id="thesis" aria-labelledby="thesis-title">
+      <div class="container">
+
+        <!-- Thesis title -->
+        <header class="r-head r-head-wide reveal">
+          <p class="r-num">§ 3 · Current Research</p>
+          <p class="thesis-label">Undergraduate thesis · In progress</p>
+          <h2 class="thesis-title" id="thesis-title">
+            Grid-based Explainable Multimodal GeoAI Framework for Present and Future Compound
+            Flood–Cyclone Vulnerability Assessment and Adaptation Prioritization in Coastal Bangladesh
+          </h2>
+        </header>
+
+        <!-- Key facts -->
+        <dl class="thesis-facts reveal">
+          <div><dt>Study area</dt><dd>Coastal Bangladesh</dd></div>
+          <div><dt>Resolution</dt><dd>250 m × 250 m</dd></div>
+          <div><dt>Grid cells</dt><dd>≈ 687,000</dd></div>
+          <div><dt>Hazards</dt><dd>Compound flood &amp; cyclone</dd></div>
+          <div><dt>Time frame</dt><dd>Present &amp; future scenarios</dd></div>
+          <div><dt>Approach</dt><dd>Explainable multimodal ML</dd></div>
+        </dl>
+
+        <div class="thesis-body">
+          <!-- Contents (jump links) -->
+          <aside class="thesis-toc reveal" aria-label="Thesis sections">
+            <p class="toc-title">Contents</p>
+            <ol role="list">
+              <li><a href="#t-problem">Research problem</a></li>
+              <li><a href="#t-objectives">Objectives</a></li>
+              <li><a href="#t-method">Methodology</a></li>
+              <li><a href="#t-data">Data sources</a></li>
+              <li><a href="#t-contrib">Expected contributions</a></li>
+              <li><a href="#t-figures">Maps &amp; figures</a></li>
+            </ol>
+            <p class="toc-note">In progress — no results are reported here until they are validated.</p>
+          </aside>
+
+          <div class="thesis-text">
+            <!-- Research problem -->
+            <section id="t-problem" class="reveal">
+              <h3>Research problem</h3>
+              <p>
+                Coastal Bangladesh faces floods and tropical cyclones that often occur together and
+                reinforce each other. Vulnerability assessments are frequently carried out for single
+                hazards and at coarse administrative units, which can hide local differences. Models
+                that are accurate but opaque are also hard to use in planning, because decision-makers
+                need to understand <em>why</em> an area is considered vulnerable.
+              </p>
+            </section>
+
+            <!-- Objectives -->
+            <section id="t-objectives" class="reveal">
+              <h3>Objectives</h3>
+              <ol class="num-list">
+                <li>Build a consistent 250 m grid (≈ 687,000 cells) over coastal Bangladesh and integrate multimodal data onto it.</li>
+                <li>Model compound flood–cyclone vulnerability with machine learning at grid level.</li>
+                <li>Explain model outputs so the main drivers of vulnerability are transparent.</li>
+                <li>Assess how vulnerability may change under future climate scenarios.</li>
+                <li>Translate the results into adaptation priorities.</li>
+              </ol>
+            </section>
+
+            <!-- Methodology (planned workflow) -->
+            <section id="t-method" class="reveal">
+              <h3>Methodology</h3>
+              <ol class="method-steps">
+                <li><span>Grid construction</span>Define the coastal study region and divide it into 250 m × 250 m cells.</li>
+                <li><span>Data integration</span>Process and align multimodal layers to every grid cell.</li>
+                <li><span>Vulnerability modelling</span>Train and evaluate machine-learning models for compound flood–cyclone vulnerability.</li>
+                <li><span>Explainability</span>Apply explainable-AI methods to identify the drivers of vulnerability.</li>
+                <li><span>Future scenarios</span>Re-assess vulnerability under projected climate conditions.</li>
+                <li><span>Prioritization</span>Rank cells and regions to support adaptation planning.</li>
+              </ol>
+            </section>
+
+            <!-- Data sources (categories only until finalised) -->
+            <section id="t-data" class="reveal">
+              <h3>Data sources</h3>
+              <p class="muted-note">Planned data categories. Specific datasets will be listed here as the work is finalised.</p>
+              <ul class="data-list" role="list">
+                <li><strong>Remote sensing</strong><span>Satellite-derived environmental layers — <em class="tba">sources to be added</em></span></li>
+                <li><strong>Terrain</strong><span>Elevation and topography — <em class="tba">source to be added</em></span></li>
+                <li><strong>Hazard records</strong><span>Flood and cyclone information — <em class="tba">sources to be added</em></span></li>
+                <li><strong>Climate scenarios</strong><span>Future climate projections — <em class="tba">source to be added</em></span></li>
+                <li><strong>Socio-economic</strong><span>Population and related indicators — <em class="tba">sources to be added</em></span></li>
+                <li><strong>Land &amp; infrastructure</strong><span>Land use / land cover and infrastructure — <em class="tba">sources to be added</em></span></li>
+              </ul>
+            </section>
+
+            <!-- Expected contributions -->
+            <section id="t-contrib" class="reveal">
+              <h3>Expected contributions</h3>
+              <ul class="bullet-list">
+                <li>A fine-resolution, grid-based view of compound flood–cyclone vulnerability for coastal Bangladesh.</li>
+                <li>An explainable modelling framework that shows which factors drive vulnerability.</li>
+                <li>A comparison of present and projected future vulnerability.</li>
+                <li>An adaptation-prioritization output that could inform planning discussions.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- THESIS FIGURES — six image slots.
+             Save each file in images/thesis/ with the name shown; it appears automatically.
+             Only add maps once they are final. -->
+        <div class="figure-grid" id="t-figures" data-stagger>
+          <!-- THESIS: ADD STUDY AREA MAP HERE → images/thesis/study-area.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/study-area" data-alt="Study area map of coastal Bangladesh">
+              <span class="ph-icon" data-icon="map"></span><span class="ph-label">Study area map</span><span class="ph-hint">images/thesis/study-area.jpg</span>
+            </div>
+            <figcaption><b>Figure 1.</b> Study area — coastal Bangladesh.</figcaption>
+          </figure>
+          <!-- THESIS: ADD SPATIAL GRID MAP HERE → images/thesis/grid-map.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/grid-map" data-alt="250 m spatial grid">
+              <span class="ph-icon" data-icon="map"></span><span class="ph-label">Spatial grid</span><span class="ph-hint">images/thesis/grid-map.jpg</span>
+            </div>
+            <figcaption><b>Figure 2.</b> Spatial grid (250 m × 250 m).</figcaption>
+          </figure>
+          <!-- THESIS: ADD FLOOD VULNERABILITY MAP HERE → images/thesis/flood-map.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/flood-map" data-alt="Flood vulnerability map">
+              <span class="ph-icon" data-icon="map"></span><span class="ph-label">Flood vulnerability</span><span class="ph-hint">images/thesis/flood-map.jpg</span>
+            </div>
+            <figcaption><b>Figure 3.</b> Flood vulnerability map.</figcaption>
+          </figure>
+          <!-- THESIS: ADD CYCLONE VULNERABILITY MAP HERE → images/thesis/cyclone-map.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/cyclone-map" data-alt="Cyclone vulnerability map">
+              <span class="ph-icon" data-icon="map"></span><span class="ph-label">Cyclone vulnerability</span><span class="ph-hint">images/thesis/cyclone-map.jpg</span>
+            </div>
+            <figcaption><b>Figure 4.</b> Cyclone vulnerability map.</figcaption>
+          </figure>
+          <!-- THESIS: ADD EXPLAINABILITY PLOT HERE → images/thesis/explainability.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/explainability" data-alt="Model explainability visualization">
+              <span class="ph-icon" data-icon="image"></span><span class="ph-label">Explainability</span><span class="ph-hint">images/thesis/explainability.jpg</span>
+            </div>
+            <figcaption><b>Figure 5.</b> Explainability visualization.</figcaption>
+          </figure>
+          <!-- THESIS: ADD METHODOLOGY WORKFLOW HERE → images/thesis/workflow.jpg -->
+          <figure class="reveal">
+            <div class="thesis-map-placeholder ph-corners" data-img="images/thesis/workflow" data-alt="Methodology workflow diagram">
+              <span class="ph-icon" data-icon="doc"></span><span class="ph-label">Workflow diagram</span><span class="ph-hint">images/thesis/workflow.jpg</span>
+            </div>
+            <figcaption><b>Figure 6.</b> Methodology workflow.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         6. RESEARCH PROJECTS
+         Generated from data/projects.js (showOnResearch: true).
+         Click a card → same detail window as on the main page.
+         ===================================================================== -->
+    <section class="r-section r-section-tint" id="projects" aria-labelledby="rprojects-title">
+      <div class="container">
+        <header class="r-head reveal">
+          <p class="r-num">§ 4 · Research Projects</p>
+          <h2 id="rprojects-title">Projects with a research question</h2>
+          <p class="r-lede">What can AI tell us about an environmental system? Select a project for its problem, data and method.</p>
+        </header>
+
+        <div class="rproject-list" id="rproject-list" data-stagger></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         7. ACADEMIC TIMELINE
+         Only confirmed dates. Undated activities are listed below the line.
+         To add a milestone: copy one <li class="reveal reveal-left"> … </li>.
+         ===================================================================== -->
+    <section class="r-section" id="activities" aria-labelledby="activities-title">
+      <div class="container activities-grid">
+        <header class="r-head reveal">
+          <p class="r-num">§ 5 · Academic Timeline</p>
+          <h2 id="activities-title">Milestones &amp; activities</h2>
+          <p class="r-lede">Education, publications, research, conferences and competitions.</p>
+        </header>
+
+        <div>
+          <ol class="r-timeline" role="list">
+            <!-- Conference (date from the AAI 2026 programme — please confirm) -->
+            <li class="reveal reveal-left">
+              <p class="rt-date">Dec 2026</p>
+              <div>
+                <p class="rt-type">Conference</p>
+                <h3>AAI 2026 — International Conference on Advances in Artificial Intelligence</h3>
+                <p>UniMAP, Langkawi, Malaysia · two co-authored papers accepted</p>
+              </div>
+            </li>
+            <!-- Publications -->
+            <li class="reveal reveal-left">
+              <p class="rt-date">2026</p>
+              <div>
+                <p class="rt-type">Publication</p>
+                <h3>First-author paper accepted at AAI 2026</h3>
+                <p>Explainable Machine Learning for Individual Carbon-Footprint Prediction from Traditional, Digital and AI Behaviours</p>
+              </div>
+            </li>
+            <!-- Research -->
+            <li class="reveal reveal-left">
+              <p class="rt-date">In progress</p>
+              <div>
+                <p class="rt-type">Research</p>
+                <h3>Undergraduate thesis — compound flood–cyclone vulnerability (GeoAI)</h3>
+                <p>Daffodil International University</p>
+              </div>
+            </li>
+            <!-- Education -->
+            <li class="reveal reveal-left">
+              <p class="rt-date">2026 · expected</p>
+              <div>
+                <p class="rt-type">Education</p>
+                <h3>B.Sc. in Software Engineering — Data Science major</h3>
+                <p>Daffodil International University · CGPA 3.86</p>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Undated activities — move one onto the timeline once its year is confirmed -->
+          <div class="other-activities reveal">
+            <h3>Earlier education, competitions &amp; activities</h3>
+            <ul role="list">
+              <li><span class="rt-type">Education</span>HSC (Science) — Govt. Dohar-Nawabgonj College · GPA 4.92 / 5.00</li>
+              <li><span class="rt-type">Education</span>SSC (Science) — Lotakhola Azahar Ali Memorial High School · GPA 4.28 / 5.00</li>
+              <li><span class="rt-type">Competition</span>ICPC — participant</li>
+              <li><span class="rt-type">Competition</span>Bangla LLM Competition — participant</li>
+              <li><span class="rt-type">Event</span>Data Science Summit — participant</li>
+              <li><span class="rt-type">Volunteering</span>Data Science Club — volunteer</li>
+              <li><span class="rt-type">Volunteering</span>Robitech Olympiad — volunteer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         8. RESEARCH RESOURCES
+         To publish a resource, replace its "Coming soon" <span> with:
+         <a class="resource-link" href="https://…">Open <span data-icon="arrow"></span></a>
+         ===================================================================== -->
+    <section class="r-section r-section-tint" id="resources" aria-labelledby="resources-title">
+      <div class="container">
+        <header class="r-head reveal">
+          <p class="r-num">§ 6 · Resources</p>
+          <h2 id="resources-title">Code, data &amp; materials</h2>
+          <p class="r-lede">What I plan to share openly. Links appear as each item is published.</p>
+        </header>
+
+        <div class="resource-grid" data-stagger>
+          <article class="resource-card reveal"><h3>Research datasets</h3><p>Descriptions of the datasets used in my projects, with sources and licences.</p><span class="resource-soon">Coming soon</span></article>
+          <article class="resource-card reveal"><h3>GitHub repositories</h3><p>Public repositories for my projects and experiments.</p><a class="resource-link" data-link="github" data-no-note>Open GitHub <span data-icon="arrow"></span></a></article>
+          <article class="resource-card reveal"><h3>Research code</h3><p>Reproducible code accompanying papers, released after publication.</p><span class="resource-soon">Coming soon</span></article>
+          <article class="resource-card reveal"><h3>Geospatial analysis</h3><p>Notebooks for grid construction, spatial joins and mapping.</p><span class="resource-soon">Coming soon</span></article>
+          <article class="resource-card reveal"><h3>Model documentation</h3><p>Model cards describing data, evaluation and known limitations.</p><span class="resource-soon">Coming soon</span></article>
+          <article class="resource-card reveal"><h3>Research materials</h3><p>Slides, posters and preprints, where sharing is permitted.</p><span class="resource-soon">Coming soon</span></article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         9. RESEARCH COLLABORATION (contact)
+         Invitation for collaborations, discussions and opportunities.
+         ===================================================================== -->
+    <section class="r-section r-collab" id="contact" aria-labelledby="collab-title">
+      <div class="container collab-card reveal">
+        <div class="collab-text">
+          <p class="r-num">§ 7 · Collaboration</p>
+          <h2 id="collab-title">Let's work on it together</h2>
+          <p class="r-lede">
+            I welcome research collaborations, academic discussions and research opportunities in
+            GeoAI, remote sensing and environmental machine learning — including potential
+            supervision for graduate study and joint research.
+          </p>
+          <ul class="collab-list" role="list">
+            <li>Research collaborations</li>
+            <li>Academic discussions</li>
+            <li>Research opportunities</li>
+            <li>Supervision &amp; joint research</li>
+          </ul>
+          <p class="collab-mail"><a data-link="email" data-no-note>mdsiyamhossain814@gmail.com</a></p>
+        </div>
+
+        <!-- Profile links (from data/site.js) -->
+        <ul class="collab-links" role="list">
+          <li><a data-link="email" data-no-note><span data-icon="mail"></span>Email</a></li>
+          <li><a data-link="scholar"><span data-icon="scholar"></span>Google Scholar</a></li>
+          <li><a data-link="orcid"><span data-icon="orcid"></span>ORCID</a></li>
+          <li><a data-link="researchgate"><span data-icon="researchgate"></span>ResearchGate</a></li>
+          <li><a data-link="github"><span data-icon="github"></span>GitHub</a></li>
+          <li><a data-link="linkedin"><span data-icon="linkedin"></span>LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =====================================================================
+       10. FOOTER
+       Research links, social profiles, main portfolio link, copyright.
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Md. Siyam Hossain</p>
+        <p>AI for Earth &amp; Environmental Science · Daffodil International University</p>
+        <a class="footer-main" href="index.html">← Main Portfolio</a>
+      </div>
+
+      <!-- Research page sections -->
+      <nav class="footer-nav" aria-label="Footer">
+        <p class="footer-title">Research</p>
+        <a href="#interests">Interests</a>
+        <a href="#publications">Publications</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#projects">Projects</a>
+        <a href="#activities">Timeline</a>
+      </nav>
+
+      <!-- Academic and social profiles -->
+      <div class="footer-nav">
+        <p class="footer-title">Profiles</p>
+        <a data-link="scholar">Google Scholar</a>
+        <a data-link="orcid">ORCID</a>
+        <a data-link="researchgate">ResearchGate</a>
+        <a data-link="github">GitHub</a>
+        <a data-link="linkedin">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Md. Siyam Hossain · Research Profile</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================================
+       SCRIPTS — data files → shared helpers → modals → this page
+       ===================================================================== -->
+  <script src="data/site.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/publications.js"></script>
+  <script src="data/interests.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/project-art.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/research.js"></script>
+</body>
+</html>
